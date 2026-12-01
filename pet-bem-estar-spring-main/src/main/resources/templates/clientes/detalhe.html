@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar cliente</title>
+    <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+<h1 th:text="${cliente.nome}">Netflix</h1>
+<p th:if="${clientes.isEmpty()}">Nenhuma pet cadastrado nesta plataforma.</p>
+<table th:if="${!clientes.isEmpty()}">
+    <thead>
+        <tr>
+            <th>Nome</th>
+              <th>Tamanho</th>
+          
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="pet : ${pets}">
+            <td th:text="${pet.nome}">Nome</td>
+            <td th:text="${pet.tamanho}">Tamanho</td>
+           
+        </tr>
+    </tbody>
+</table>
+</body>
+</html>

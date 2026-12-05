@@ -43,4 +43,13 @@ public class PetDAOJPA implements PetDAO{
 		}
 		}
 	
+    @Override
+    public List<Pet> listarPorCliente(Long clienteId) { 
+    	return em.createQuery("SELECT s from Pet s "
+    			+ "where s.cliente.id = :clienteId order by s.nome",
+    			Pet.class)
+    			.setParameter("clienteId", clienteId)
+    			.getResultList();
+    }
+	
 }

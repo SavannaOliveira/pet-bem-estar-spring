@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Clientes</title>
+    <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+  <h1 th:text="${cliente.nome}"></h1>
+  
+  <p th:if="${pets.isEmpty()}">Nenhum pet cadastrado</p>
+  
+  <form method="post" 
+  th:action="@{/paginas/clientes/{id}/remover(id=${cliente.id})}">
+	  <button type="submit">Remover</button>
+  </form>
+  
+  <p class="erro" th:if="${erro}" th:text="${erro}"></p>
+  
+  
+  <table th:if="${!pets.isEmpty()}">
+	  <thead>
+		  <tr>
+			  <th>Nome</th>
+			  <th>Tipo</th>
+			  
+		
+		  </tr>
+	  </thead>
+	  
+	  <tbody>
+		  <tr th:each="pet: ${pets}">
+			  <td th:text="${pet.nome}"></td>
+			   <td th:text="${pet.tipoPet}"></td>
+
+		  </tr>
+	  </tbody>
+  </table>
+</body>
+</html>

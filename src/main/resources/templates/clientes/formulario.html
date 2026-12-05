@@ -7,7 +7,10 @@
 		
 		<body>
 			<h1>Cadastro de cliente</h1>
+			
 			<form action="/paginas/clientes/nova" method="post" th:object="${cliente}">
+			
+				<p class="erro" th:if="${erro}" th:text="${erro}"></p>
 			
 				<p>
 				<label for="nome">Nome</label>

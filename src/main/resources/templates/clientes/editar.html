@@ -9,6 +9,9 @@
     <h1>Editar cliente</h1>
 
     <form action="/paginas/clientes/editar" method="post" th:object="${cliente}">
+		
+		<p class="erro" th:if="${erro}" th:text="${erro}"></p>
+		
 		<input type="hidden" th:field="*{id}">
         <p>
             <label for="nome">Nome</label>

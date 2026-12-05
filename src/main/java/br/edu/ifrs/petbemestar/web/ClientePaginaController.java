@@ -34,14 +34,45 @@ public class ClientePaginaController{
 	return "clientes/formulario";
 	}
 	
+	
+	
+	
 	@PostMapping("/paginas/clientes/nova")
-	public String cadastrar(@Valid @ModelAttribute Cliente cliente, BindingResult resultado) {
-		if (resultado.hasErrors()) {
+	public String cadastrar(@Valid Cliente cliente, BindingResult resultado,Model model) {
+	
+		if(resultado.hasErrors()) {
 			return "clientes/formulario";
 		}
-		service.salvar(cliente);
+		try {
+			service.salvar(cliente);
 			return "redirect:/paginas/clientes";
+		}catch(RegraDeNegocioException e) {
+			model.addAttribute("erro",e.getMessage());
+			return "clientes/formulario";
+		}
+		
+	}			
+	
+	
+	@PostMapping("/paginas/clientes/editar")
+	public String atualizar(@Valid Cliente cliente, BindingResult resultado,Model model) {
+		
+		if(resultado.hasErrors()) {
+			return "clientes/editar";
+		}
+		try {
+			service.atualizar(cliente);
+			return "redirect:/paginas/clientes";
+		}catch(RegraDeNegocioException e) {
+			model.addAttribute("erro",e.getMessage());
+			return "clientes/editar";
+		}
+		
+	
 	}
+	
+	
+	
 	
 	@GetMapping("/paginas/clientes/{id}/editar")
 	public String edicao(@PathVariable Long id, Model model) {
@@ -49,16 +80,8 @@ public class ClientePaginaController{
 	return "clientes/editar";
 	}
 	
-	@PostMapping("/paginas/clientes/editar")
-	public String atualizar(@Valid @ModelAttribute Cliente cliente, BindingResult resultado) {
-		
-		if (resultado.hasErrors()) {
-			return "clientes/editar";
-			}
-			service.atualizar(cliente);
-			return "redirect:/paginas/clientes";
 
-	}
+	
 	@GetMapping("/paginas/clientes/{id}")
 	public String detalhe(@PathVariable Long id, Model model) {
 		model.addAttribute("cliente", service.buscarPorId(id));

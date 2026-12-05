@@ -11,5 +11,6 @@ public interface ClienteDAO {
 	List<Cliente> listarTodos();
 	void atualizar(Cliente cliente);
 	void remover(Long id);
+	Cliente buscarPorTelCliente(String tel);
 
 }

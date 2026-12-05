@@ -6,6 +6,7 @@ import br.edu.ifrs.petbemestar.dao.ClienteDAO;
 import br.edu.ifrs.petbemestar.dao.PetDAO;
 import br.edu.ifrs.petbemestar.dominio.Cliente;
 import br.edu.ifrs.petbemestar.dominio.Pet;
+import br.edu.ifrs.petbemestar.dominio.Usuario;
 
 
 @Service
@@ -20,13 +21,27 @@ public class ClienteService{
 		this.petDAO = petDAO;
 	}	
 	
-	public void salvar(Cliente cliente) {
-		dao.salvar(cliente);
+	public void salvar(Cliente cliente) {		
+		
+		Cliente existente = dao.buscarPorTelCliente(cliente.getTel());
+		
+		 if (existente != null && !existente.getId().equals((cliente).getId())) {
+	            throw new RegraDeNegocioException("Este telefone já é de outro cliente.");
+	        }else {
+	        	dao.salvar(cliente);	        	
+	        } 
 		}
 	
 	public void atualizar(Cliente cliente) {
-		dao.atualizar(cliente);
+		Cliente existente = dao.buscarPorTelCliente(cliente.getTel());
+		
+		 if (existente != null && !existente.getId().equals((cliente).getId())) {
+	            throw new RegraDeNegocioException("Este telefone já é de outro cliente.");
+	        }else {
+	        	dao.atualizar(cliente);	        	
+	        } 
 		}
+	
 
 	
 	public List<Cliente> listarTodos() {

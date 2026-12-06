@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import br.edu.ifrs.petbemestar.dominio.Usuario;
 import br.edu.ifrs.petbemestar.servico.RegraDeNegocioException;
 import br.edu.ifrs.petbemestar.servico.UsuarioService;
+import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 
 @Controller
@@ -38,5 +39,30 @@ public class UsuarioPaginaController {
             model.addAttribute("erro", e.getMessage());
             return "usuarios/cadastro";
         }
+    }
+    
+    @GetMapping("/login")
+    public String exibirLogin(Model model) {
+    	   model.addAttribute("usuario", new Usuario());
+        return "usuarios/login";
+    }
+    
+    @PostMapping("/login")
+    public String entrar(@ModelAttribute Usuario usuario, HttpSession session, Model model) {
+        try {
+            Usuario usuarioLogado = service.autenticar(usuario.getNomeUsuario(), usuario.getSenha());
+            session.setAttribute("usuarioLogado", usuarioLogado);
+            return "redirect:/paginas/pets";
+        } catch (RegraDeNegocioException e) {
+            model.addAttribute("erro", e.getMessage());
+            return "usuarios/login";
+        }
+    }
+    
+    @GetMapping("/sair")
+    public String sair(HttpSession session){
+    	session.invalidate();
+    	return "redirect:/usuarios/login";
+    	
     }
 }

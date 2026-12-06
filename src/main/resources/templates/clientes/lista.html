@@ -5,6 +5,8 @@
 		<link rel="stylesheet" href="/css/estilo.css">
 		<title>Lista de Cliente</title>
 	</head>
+	
+	<a th:href="@{/sair}"> Sair </a>
 <table>
 <thead>
 <tr>
@@ -13,6 +15,11 @@
 </tr>
 </thead>
 <tbody>
+	
+	<p th:if="${session.usuarioLogado}">
+	    Usuário: <span th:text="${session.usuarioLogado.nomeUsuario}">maria</span>
+	</p>
+	
 <tr th:each="cliente : ${clientes}">
 	<td> <a th:href="@{/paginas/clientes/{id}(id=${cliente.id})}"th:text="${cliente.nome}">Nome</a></td>
 	<td th:text="${cliente.tel}">Tel</td>
@@ -24,6 +31,8 @@
 		<button type="submit">Remover</button>
 		</form>
 	</td>
+	
+	
 
 </tr>
 </tbody>

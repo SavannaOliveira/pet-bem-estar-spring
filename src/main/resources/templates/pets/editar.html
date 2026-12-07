@@ -3,21 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <title>Editar Pet</title>
-    <link rel="stylesheet" href="/css/estilo.css">
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
 </head>
-<body>
+<body class="com-cabecalho">
     <h1>Editar Pet</h1>
+	
+	<div id="cabecalho">
+		<img th:src="@{/img/logo.jpg}" alt="logo" class="logoCabecalho" >
+		
+		<h1>Editar pet</h1>
+
+			<div class="uneBotoes">
+				<p  th:if="${session.usuarioLogado}">
+					    Usuário: <span th:text="${session.usuarioLogado.nomeUsuario}" style="font-weight: bold" >maria</span>
+				</p>
+				
+				<a th:href="@{/sair}"><div class="buttonSair"> Sair </div></a>
+			
+			</div>
+							
+	</div>
+	
+	<div class="conteudoPage">
 
     <form action="/paginas/pets/editar" method="post" th:object="${pet}">
 		<input type="hidden" th:field="*{id}">
         <p>
-            <label for="nome">Nome</label>
+            <label for="nome">Nome: </label>
             <input type="text" th:field="*{nome}">
             <span th:errors="*{nome}"></span>
         </p>
 		
 		<p>
-					<label for="cliente.id">Cliente</label>
+					<label for="cliente.id">Cliente: </label>
 					<select th:field="*{cliente.id}">
 						<option value="">Selecione um Cliente</option>	
 						<option th:each="p : ${clientes}"
@@ -29,7 +47,7 @@
 					</p>
 					
 					<p>
-						<label for="tipoPet">Tipo</label>
+						<label for="tipoPet">Tipo: </label>
 					<select th:field="*{tipoPet}">					
 						<option value="">Selecione um Tipo</option>	
 						<option th:each="t : ${T(br.edu.ifrs.petbemestar.dominio.TipoPet).values()}"
@@ -40,7 +58,7 @@
 						
 						
 						<p>
-									<label for="tamanho">Tamanho</label>
+									<label for="tamanho">Tamanho:</label>
 								<select th:field="*{tamanho}">					
 									<option value="">Selecione um Tamanho</option>	
 									<option th:each="a : ${T(br.edu.ifrs.petbemestar.dominio.Tamanho).values()}"
@@ -49,10 +67,18 @@
 								</select>
 									</p>
         
+								<div class="uneBotoes">
+									<div class="botaoVerde" onclick="this.closest('form').submit()">
+										Salvar
+										</div>
 
-        <button type="submit">Salvar alterações</button>
+										<a href="/paginas/pets"><div class="botaoLaranja">Voltar</div></a>
+										
+								</div>
+
     </form>
 
-    <a href="/paginas/pets">Voltar para a lista</a>
+    
+	</div>
 </body>
 </html>

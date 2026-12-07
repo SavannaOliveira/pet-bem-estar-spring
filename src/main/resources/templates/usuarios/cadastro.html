@@ -2,26 +2,33 @@
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Cadastro de usuário</title>
-    <link rel="stylesheet" href="/css/estilo.css">
+	<link rel="stylesheet" th:href="@{/css/estilo.css}">
+    <title class="texto">Cadastro de usuário</title>
+ 
 </head>
 <body>
-    <h1>Cadastro de usuário</h1>
+	
+	<div class="container">
 
-    <p class="erro" th:if="${erro}" th:text="${erro}">Mensagem de erro</p>
-
-    <form action="/cadastro" method="post" th:object="${usuario}">
-        <p>
-            <label for="nomeUsuario">Nome de usuário</label>
-            <input type="text" th:field="*{nomeUsuario}">
-            <span th:errors="*{nomeUsuario}"></span>
-        </p>
-        <p>
-            <label for="senha">Senha</label>
-            <input type="password" th:field="*{senha}">
-            <span th:errors="*{senha}"></span>
-        </p>
-        <button type="submit">Cadastrar</button>
-    </form>
+	   
+		
+		<img src="/img/logo.jpg" alt="logo" class="logo">
+	
+	    <form action="/cadastro" method="post" th:object="${usuario}">
+	        <p>
+	            <label for="nomeUsuario">Nome de usuário:</label>
+	            <input type="text" th:field="*{nomeUsuario}">
+	            <span th:errors="*{nomeUsuario}"></span>
+	        </p>
+	        <p>
+	            <label for="senha">Senha:</label>
+	            <input type="password" th:field="*{senha}">
+	            <span th:errors="*{senha}"></span>
+	        </p>
+	        <button class="buttons2" type="submit">Cadastrar</button>
+	    </form>
+		<p class="erro" th:if="${erro}" style="font-style: italic"  th:text="${erro}">Mensagem de erro</p>
+	
+	</div>
 </body>
 </html>

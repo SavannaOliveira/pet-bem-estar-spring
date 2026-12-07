@@ -17,7 +17,7 @@ public class UsuarioService {
 
     public void cadastrar(Usuario usuario) {
         if (dao.buscarPorNomeUsuario(usuario.getNomeUsuario()) != null) {
-            throw new RegraDeNegocioException("Este nome de usuário já está em uso.");
+            throw new RegraDeNegocioException("* Este nome de usuário já está em uso.");
         }
         usuario.setSenha(encoder.encode(usuario.getSenha()));
         dao.salvar(usuario);
@@ -26,7 +26,7 @@ public class UsuarioService {
     public Usuario autenticar(String nomeUsuario, String senha) {
         Usuario usuario = dao.buscarPorNomeUsuario(nomeUsuario);
         if (usuario == null || !encoder.matches(senha, usuario.getSenha())) {
-            throw new RegraDeNegocioException("Usuário ou senha incorretos.");
+            throw new RegraDeNegocioException("* Usuário ou senha incorretos.");
         }
         return usuario;
     }

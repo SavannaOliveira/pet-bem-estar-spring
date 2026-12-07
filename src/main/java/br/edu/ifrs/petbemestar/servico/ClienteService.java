@@ -26,7 +26,7 @@ public class ClienteService{
 		Cliente existente = dao.buscarPorTelCliente(cliente.getTel());
 		
 		 if (existente != null && !existente.getId().equals((cliente).getId())) {
-	            throw new RegraDeNegocioException("Este telefone já é de outro cliente.");
+	            throw new RegraDeNegocioException("*Este telefone já é de outro cliente.");
 	        }else {
 	        	dao.salvar(cliente);	        	
 	        } 
@@ -36,7 +36,7 @@ public class ClienteService{
 		Cliente existente = dao.buscarPorTelCliente(cliente.getTel());
 		
 		 if (existente != null && !existente.getId().equals((cliente).getId())) {
-	            throw new RegraDeNegocioException("Este telefone já é de outro cliente.");
+	            throw new RegraDeNegocioException("*Este telefone já é de outro cliente.");
 	        }else {
 	        	dao.atualizar(cliente);	        	
 	        } 
@@ -60,7 +60,7 @@ public class ClienteService{
 		Cliente cliente = dao.buscarPorId(id);
 		
 		if(!petDAO.listarPorCliente(id).isEmpty()) {
-			throw new RegraDeNegocioException(cliente.getNome() + " existem pets cadastrados, não é possível excluir.");
+			throw new RegraDeNegocioException("*"+ cliente.getNome() + " existem pets cadastrados, não é possível excluir.");
 		}
 		
 		dao.remover(id);

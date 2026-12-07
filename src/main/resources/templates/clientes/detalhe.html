@@ -3,17 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <title>Clientes</title>
-    <link rel="stylesheet" href="/css/estilo.css">
+     <link rel="stylesheet" th:href="@{/css/estilo.css}">
 </head>
-<body>
-  <h1 th:text="${cliente.nome}"></h1>
-  <h1 th:text="${cliente.tel}"></h1>
+<body clss="com-cabecalho">
+	
+	<div id="cabecalho">
+			<img th:src="@{/img/logo.jpg}" alt="logo" class="logoCabecalho" >
+
+			<h1 th:text="${cliente.nome}"></h1>
+			<h1 th:text="${cliente.tel}"></h1>
+				<div class="uneBotoes">
+					<p  th:if="${session.usuarioLogado}">
+						    Usuário: <span th:text="${session.usuarioLogado.nomeUsuario}" style="font-weight: bold" >maria</span>
+					</p>
+					
+					
+					
+					<a th:href="@{/sair}"><div class="buttonSair"> Sair </div></a>
+				
+				</div>
+				
+  <div class="conteudoPage">
   
   <p th:if="${pets.isEmpty()}">Nenhum pet cadastrado</p>
   
   <form method="post" 
   th:action="@{/paginas/clientes/{id}/remover(id=${cliente.id})}">
-	  <button type="submit">Remover</button>
+	  <button class="botaoLaranja" type="submit">Remover cliente</button>
   </form>
   
   <p class="erro" th:if="${erro}" th:text="${erro}"></p>
@@ -37,5 +53,6 @@
 		  </tr>
 	  </tbody>
   </table>
+  </div>
 </body>
 </html>

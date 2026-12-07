@@ -2,23 +2,45 @@
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 	<head>
 		<meta charset="UTF-8">
-		<link rel="stylesheet" href="/css/estilo.css">
+		 <link rel="stylesheet" th:href="@{/css/estilo.css}">
 		<title>Lista de Cliente</title>
 	</head>
 	
-	<a th:href="@{/sair}"> Sair </a>
-<table>
-<thead>
-<tr>
-<th>Nome</th>
-<th>Tel</th>
-</tr>
-</thead>
-<tbody>
+
+
+	<body class="com-cabecalho">
+	<div id="cabecalho">
+		<img th:src="@{/img/logo.jpg}" alt="logo" class="logoCabecalho" >
+		
+		<h1>Lista de clientes</h1>
+
+			<div class="uneBotoes">
+				<p  th:if="${session.usuarioLogado}">
+					    Usuário: <span th:text="${session.usuarioLogado.nomeUsuario}" style="font-weight: bold" >maria</span>
+				</p>
+				
+				
+				
+				<a th:href="@{/sair}"><div class="buttonSair"> Sair </div></a>
+			
+			</div>
+							
+	</div>
 	
-	<p th:if="${session.usuarioLogado}">
-	    Usuário: <span th:text="${session.usuarioLogado.nomeUsuario}">maria</span>
-	</p>
+	<div class="conteudoPage">
+		
+		<table>
+		<thead>
+		<tr>
+		<th>Nome</th>
+		<th>Tel</th>
+		<th>Ações</th>
+		
+		</tr>
+		</thead>
+		<tbody>
+	
+
 	
 <tr th:each="cliente : ${clientes}">
 	<td> <a th:href="@{/paginas/clientes/{id}(id=${cliente.id})}"th:text="${cliente.nome}">Nome</a></td>
@@ -26,15 +48,18 @@
 	
 	
 	<td>
-		<a th:href="@{/paginas/clientes/{id}/editar(id=${cliente.id})}">Editar</a>
+		<a th:href="@{/paginas/clientes/{id}/editar(id=${cliente.id})}"><div class="botaoVerde">Editar</div></a>
 		<form th:action="@{/paginas/clientes/{id}/remover(id=${cliente.id})}" method="post">
-		<button type="submit">Remover</button>
+		<button class="botaoLaranja" type="submit">Remover</button>
 		</form>
 	</td>
 	
 	
-
 </tr>
+
+</div>
 </tbody>
 </table>
+
+</body>
 </html>

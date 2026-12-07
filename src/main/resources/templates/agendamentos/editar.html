@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+	<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+		
+		<head>
+			<meta charset="UTF-8">
+			<link rel="stylesheet" th:href="@{/css/estilo.css}">
+			<title>Editar agendamento</title>
+		</head>
+		
+		<body class="com-cabecalho">
+		
+			<div id="cabecalho">
+				<img th:src="@{/img/logo.jpg}" alt="logo" class="logoCabecalho" >
+
+				<h1>Editar agendamento</h1>
+					<div class="uneBotoes">
+						<p  th:if="${session.usuarioLogado}">
+							    Usuário: <span th:text="${session.usuarioLogado.nomeUsuario}" style="font-weight: bold" >maria</span>
+						</p>
+						
+						
+						
+						<a th:href="@{/sair}"><div class="buttonSair"> Sair </div></a>
+					
+					</div>
+					
+			<div class="conteudoPage">
+			
+			<form action="/paginas/agendamentos/editar" method="post" th:object="${agendamento}">
+				<input type="hidden" th:field="*{id}" />
+			
+				<p class="erro" th:if="${erro}" th:text="${erro}"></p>
+			
+				<p>
+				<label for="dataHora">Data:</label>
+				<input type="datetime-local" th:field="*{dataHora}">
+				<span  class="erro"  th:errors="*{dataHora}"></span>
+				</p>
+				
+
+			
+					<p>
+					<label for="pet.id">Pet:</label>
+						<select th:field="*{pet.id}">
+						<option value="">Selecione um Pet</option>	
+							<option th:each="p : ${pets}"
+							th:value="${p.id}"
+							th:text="${p.nome}">Pet</option>
+						</select>
+																		
+					<span class="erro"  th:errors="*{pet}"></span>
+					</p>	
+					
+					
+					
+					<p>
+					<label for="servico">Servico:</label>
+				<select th:field="*{servico}">					
+					<option value="">Selecione um Serviço</option>	
+					<option th:each="t : ${T(br.edu.ifrs.petbemestar.dominio.Servico).values()}"
+					th:value="${t}"
+					th:text="${t}">Servico</option>
+					
+				</select>
+				<span class="erro" th:errors="*{servico}"></span>
+					</p>
+					
+					<p>
+					<label for="valor">Valor:</label>
+					<input type="number" step="0.01" min="0" th:field="*{valor}" placeholder="Ex: 49.99" />
+					<span class="erro"  th:errors="*{valor}"></span>
+						</p>
+						
+						
+							<p>
+							<label for="situacao">Situação:</label>
+						<select th:field="*{situacao}">					
+							<option value="">Selecione uma Situação</option>	
+							<option th:each="t : ${T(br.edu.ifrs.petbemestar.dominio.SituacaoAgendamento).values()}"
+							th:value="${t}"
+							th:text="${t}">Situação</option>
+							
+						</select>
+						<span class="erro" th:errors="*{situacao}"></span>
+							</p>
+					
+					
+					
+			
+			<button class="botaoVerde" type="submit">Cadastrar</button>
+			</form>
+			
+			</div>
+		</body>
+</html>

@@ -31,7 +31,7 @@
         <p>
             <label for="nome">Nome: </label>
             <input type="text" th:field="*{nome}">
-            <span th:errors="*{nome}"></span>
+            <span class="erro" th:errors="*{nome}"></span>
         </p>
 		
 		<p>
@@ -43,7 +43,7 @@
 						th:text="${p.nome}">Cliente</option>
 					</select>
 													
-					<span th:errors="*{cliente}"></span>
+					<span class="erro" th:errors="*{cliente.id}"></span>
 					</p>
 					
 					<p>
@@ -54,6 +54,7 @@
 						th:value="${t}"
 						th:text="${t}">Tipo</option>
 					</select>
+					<span class="erro" th:errors="*{tipoPet}"></span>
 						</p>
 						
 						
@@ -65,6 +66,7 @@
 									th:value="${a}"
 									th:text="${a}">Tamanho</option>
 								</select>
+								<span class="erro" th:errors="*{tamanho}"></span>
 									</p>
         
 								<div class="uneBotoes">

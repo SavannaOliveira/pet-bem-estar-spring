@@ -1,16 +1,13 @@
 package br.edu.ifrs.petbemestar.dominio;
 
 import jakarta.persistence.*;
-import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+import org.springframework.format.annotation.DateTimeFormat;
+
+import jakarta.validation.constraints.NotNull;
 
 @Entity
 public class Agendamento {
@@ -19,24 +16,33 @@ public class Agendamento {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     
-    private LocalDateTime dataHora;
+    @NotNull(message = "Informe a data.")
+    @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm")
+    private LocalDateTime dataHora;    
     
-    @ManyToOne
-    private Cliente cliente;
+    @NotNull(message = "Informe o serviço.")
+	@Enumerated(EnumType.STRING)
+    private Servico servico;
     
-    @Column(name = "servico")
-    private List<Servico> servicos = new ArrayList<>();
-    
+    @NotNull(message = "Informe o pet.")
     @ManyToOne
     private Pet pet;
+    
+    @NotNull(message = "Informe um valor.")
+    private BigDecimal valor;
+    
+    
     private SituacaoAgendamento situacao = SituacaoAgendamento.MARCADO;
 
     public Agendamento() {
     }
 
-    public Agendamento(LocalDateTime dataHora, Servico servico) {
+    public Agendamento(LocalDateTime dataHora, Servico servico,Pet pet ,SituacaoAgendamento situacao ,  BigDecimal valor) {
         setDataHora(dataHora);
-        adicionarServico(servico);
+        this.servico = servico;
+        this.pet = pet;
+        this.situacao = situacao;
+        this.valor = valor;
     }
 
     public Long getId() {
@@ -52,23 +58,17 @@ public class Agendamento {
     }
 
     public void setDataHora(LocalDateTime dataHora) {
-        if (dataHora == null) {
-            throw new IllegalArgumentException("Insira a data");
-        }
 
         this.dataHora = dataHora;
     }
 
-    public List<Servico> getServicos() {
-        return servicos;
+    public Servico getServico() {
+        return servico;
     }
 
-    public void adicionarServico(Servico servico) {
-        if (servico == null) {
-            throw new IllegalArgumentException("Insira o servico");
-        }
+    public void setServico(Servico servico) {
 
-        servicos.add(servico);
+        this.servico = servico;
     }
 
     public Pet getPet() {
@@ -78,20 +78,28 @@ public class Agendamento {
     public void setPet(Pet pet) {
         this.pet = pet;
     }
+    
+    public BigDecimal getValor() {
+        return valor;
+    }
+
+    public void setValor(BigDecimal valor) {
+        this.valor = valor;
+    }
 
     public SituacaoAgendamento getSituacao() {
         return situacao;
     }
 
     public void setSituacao(SituacaoAgendamento situacao) {
-        if (situacao == null) {
-            throw new IllegalArgumentException("Insira a situacao");
-        }
-
+     
         this.situacao = situacao;
     }
-    
+
 	public void setCliente(Cliente cliente) {
-	    this.cliente = cliente;
+	
+		
 	}
+
+
 };

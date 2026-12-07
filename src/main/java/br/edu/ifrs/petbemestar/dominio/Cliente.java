@@ -25,12 +25,10 @@ public class Cliente{
 	
 		
 	@OneToMany(mappedBy = "cliente")
-	private List<Pet> pets = new ArrayList<>();
+	private List<Pet> pets ;
 		
 	
-	@OneToMany(mappedBy = "cliente")
-	private List<Agendamento> agendamentos  = new ArrayList<>();
-	
+
 	public Cliente() {
 	}
 	
@@ -68,11 +66,6 @@ public class Cliente{
 	    pet.setCliente(this);
 	}
 	
-	public void adicionarAgendamento(Agendamento agendamento) {
-	    agendamentos.add(agendamento);
-	    agendamento.setCliente(this);
-	}
-
 	
 	
 }

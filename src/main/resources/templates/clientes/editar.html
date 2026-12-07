@@ -32,13 +32,13 @@
         <p>
             <label for="nome">Nome:</label>
             <input type="text" th:field="*{nome}">
-            <span th:errors="*{nome}"></span>
+            <span class="erro" th:errors="*{nome}"></span>
         </p>
 		
 		<p>
 		    <label for="tel">Tel:</label>
 		    <input type="text" th:field="*{tel}">
-		    <span th:errors="*{tel}"></span>
+		    <span class="erro" th:errors="*{tel}"></span>
 		</p>
         
 <div class="uneBotoes">

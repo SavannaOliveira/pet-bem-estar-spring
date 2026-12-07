@@ -27,6 +27,7 @@
 			<div class="conteudoPage">
 			
 			<form action="/paginas/agendamentos/nova" method="post" th:object="${agendamento}">
+				<input type="hidden" th:field="*{id}" />
 			
 				<p class="erro" th:if="${erro}" th:text="${erro}"></p>
 			

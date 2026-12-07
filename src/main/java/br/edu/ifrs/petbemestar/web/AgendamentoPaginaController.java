@@ -15,6 +15,7 @@ import br.edu.ifrs.petbemestar.dominio.Cliente;
 import br.edu.ifrs.petbemestar.dominio.Pet;
 import br.edu.ifrs.petbemestar.servico.AgendamentoService;
 import br.edu.ifrs.petbemestar.servico.ClienteService;
+import br.edu.ifrs.petbemestar.servico.RegraDeNegocioException;
 import jakarta.validation.Valid;
 
 
@@ -52,21 +53,24 @@ public class AgendamentoPaginaController {
         return "agendamentos/formulario"; 
     } 
  
-    @PostMapping("/paginas/agendamentos/nova") 
-    public String salvar(@Valid @ModelAttribute Agendamento agendamento, BindingResult resultado, Model model) { 
-     
-    	if(resultado.hasErrors()) {
-    		model.addAttribute("clientes",clienteService.listarTodos());
-    		model.addAttribute("pets", petDAO.listarTodos());
-    		return "agendamentos/formulario";
-    	}
-    	
-    	Pet pet  = petDAO.buscarPorId(agendamento.getPet().getId()); 	
-    	agendamento.setPet(pet);
-    	agendamento.setCliente(pet.getCliente());  	
-    	service.salvar(agendamento);		
-        return "redirect:/paginas/agendamentos"; 
+    @PostMapping("/paginas/agendamentos/nova")
+    public String salvar(@Valid @ModelAttribute Agendamento agendamento, BindingResult resultado, Model model) {
+        if (resultado.hasErrors()) {
+            model.addAttribute("clientes", clienteService.listarTodos());
+            model.addAttribute("pets", petDAO.listarTodos());
+            return "agendamentos/formulario";
+        }
+        try {
+            service.salvar(agendamento);
+            return "redirect:/paginas/agendamentos";
+        } catch (RegraDeNegocioException e) {
+            model.addAttribute("erro", e.getMessage());
+            model.addAttribute("clientes", clienteService.listarTodos());
+            model.addAttribute("pets", petDAO.listarTodos());
+            return "agendamentos/formulario";
+        }
     }
+
     
 	@GetMapping("/paginas/agendamentos/{id}/editar")
 	public String edicao(@PathVariable Long id, Model model) {
@@ -78,21 +82,24 @@ public class AgendamentoPaginaController {
         return "agendamentos/editar"; 
 	}
     
-    @PostMapping("/paginas/agendamentos/editar")
-    public String atualizar(@Valid @ModelAttribute Agendamento agendamento, BindingResult resultado, Model model) { 
-     
-    	if(resultado.hasErrors()) {
-    		model.addAttribute("clientes",clienteService.listarTodos());
-    		model.addAttribute("pets", petDAO.listarTodos());
-    		return "agendamentos/editar";
-    	}
-    	
-    	Pet pet  = petDAO.buscarPorId(agendamento.getPet().getId()); 	
-    	agendamento.setPet(pet);
-    	agendamento.setCliente(pet.getCliente());  	
-    	service.atualizar(agendamento);		
-        return "redirect:/paginas/agendamentos"; 
-    }
+	@PostMapping("/paginas/agendamentos/editar")
+	public String atualizar(@Valid @ModelAttribute Agendamento agendamento, BindingResult resultado, Model model) {
+	    if (resultado.hasErrors()) {
+	        model.addAttribute("clientes", clienteService.listarTodos());
+	        model.addAttribute("pets", petDAO.listarTodos());
+	        return "agendamentos/editar";
+	    }
+	    try {
+	        service.atualizar(agendamento);
+	        return "redirect:/paginas/agendamentos";
+	    } catch (RegraDeNegocioException e) {
+	        model.addAttribute("erro", e.getMessage());
+	        model.addAttribute("clientes", clienteService.listarTodos());
+	        model.addAttribute("pets", petDAO.listarTodos());
+	        return "agendamentos/editar"; 
+	    }
+	}
+
     
     
 } 

@@ -17,7 +17,7 @@ public class Agendamento {
     private Long id;
     
     @NotNull(message = "Informe a data.")
-    @DateTimeFormat(pattern = "yyyy-MM-dd'T'HH:mm")
+    @DateTimeFormat(pattern = "dd-MM-yyyy'T'HH:mm")
     private LocalDateTime dataHora;    
     
     @NotNull(message = "Informe o serviço.")

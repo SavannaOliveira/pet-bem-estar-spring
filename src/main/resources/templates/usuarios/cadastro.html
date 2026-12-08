@@ -25,9 +25,16 @@
 	            <input type="password" th:field="*{senha}">
 	            <span th:errors="*{senha}"></span>
 	        </p>
-	        <button class="buttons2" type="submit">Cadastrar</button>
-	    </form>
-		<p class="erro" th:if="${erro}" style="font-style: italic"  th:text="${erro}">Mensagem de erro</p>
+			<p>
+			    <label for="isAdmin">É administrador?</label>
+			    <select th:field="*{isAdmin}">
+			        <option th:value="false">Não - Cliente normal</option>
+			        <option th:value="true">Sim - Administrador</option>
+			    </select>
+			</p>
+			<button class="buttons2" type="submit">Cadastrar</button>
+
+
 	
 	</div>
 </body>

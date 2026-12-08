@@ -10,10 +10,20 @@
 	<div id="cabecalho">
 		<img th:src="@{/img/logo.jpg}" alt="logo" class="logoCabecalho" >
 
-		<h1>Lista de Agendamentos</h1>
+		<nav>
+				       <a class="botaoVerde"th:href="@{/paginas/pets}">Pets</a>
+				       <a class="botaoVerde" th:href="@{/paginas/clientes}">Clientes</a>
+				       <a class="botaoVerde" th:href="@{/paginas/agendamentos}">Agendamentos</a>
+				
+				
+				       <a th:if="${session.usuarioLogado?.isAdmin == true}"
+				         class="botaoLaranja" th:href="@{/paginas/faturamento}">Faturamento</a>
+				
+				    </nav>
+
 			<div class="uneBotoes">
 				<p  th:if="${session.usuarioLogado}">
-					    Usuário: <span th:text="${session.usuarioLogado.nomeUsuario}" style="font-weight: bold" >maria</span>
+					Olá, <span th:text="${session.usuarioLogado.nomeUsuario}" style="font-weight: bold" >maria</span>!
 				</p>
 
 				<a th:href="@{/sair}"><div class="buttonSair"> Sair </div></a>
@@ -25,8 +35,9 @@
 
 		
 	<div class="conteudoPage">
+		
 <div >
-    <h2>Faturamento Mensal</h2>
+    <h1>Faturamento Mensal</h1>
 
 
     <table >
@@ -43,7 +54,7 @@
                 <td th:text="${f.ano}"></td>
                 <td th:text="${f.mes}"></td>
                 <td th:text="${f.quantidade}"></td>
-                <td th:text="${f.total}"></td>
+                <td th:text="${'R$ ' + f.total}"></td>
             </tr>
         </tbody>
     </table>

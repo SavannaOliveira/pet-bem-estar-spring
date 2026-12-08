@@ -1,5 +1,6 @@
 package br.edu.ifrs.petbemestar.dominio;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -18,6 +19,9 @@ public class Usuario {
 
     @NotBlank(message = "Informe a senha.")
     private String senha;
+    
+    @Column(name="is_Admin")
+    private Boolean isAdmin;
 
     public Usuario() {
     }
@@ -28,6 +32,14 @@ public class Usuario {
 
     public void setId(Long id) {
         this.id = id;
+    }
+    
+    public Boolean getIsAdmin() {
+        return isAdmin;
+    }
+
+    public void setIsAdmin(Boolean isAdmin) {
+        this.isAdmin = isAdmin;
     }
 
     public String getNomeUsuario() {

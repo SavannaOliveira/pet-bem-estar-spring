@@ -14,10 +14,20 @@
 			<div id="cabecalho">
 				<img th:src="@{/img/logo.jpg}" alt="logo" class="logoCabecalho" >
 
-				<h1>Lista de Agendamentos</h1>
+				<nav>
+						       <a class="botaoVerde"th:href="@{/paginas/pets}">Pets</a>
+						       <a class="botaoVerde" th:href="@{/paginas/clientes}">Clientes</a>
+						       <a class="botaoLaranja" th:href="@{/paginas/agendamentos}">Agendamentos</a>
+						
+						
+						       <a th:if="${session.usuarioLogado?.isAdmin == true}"
+						         class="botaoVerde" th:href="@{/paginas/faturamento}">Faturamento</a>
+						
+						    </nav>
+	
 					<div class="uneBotoes">
 						<p  th:if="${session.usuarioLogado}">
-							    Usuário: <span th:text="${session.usuarioLogado.nomeUsuario}" style="font-weight: bold" >maria</span>
+							Olá, <span th:text="${session.usuarioLogado.nomeUsuario}" style="font-weight: bold" >maria</span>!
 						</p>
 
 						<a th:href="@{/sair}"><div class="buttonSair"> Sair </div></a>
@@ -28,8 +38,12 @@
 			
 
 				
-			<div class="conteudoPage">
+			<div class="conteudoPage">	<h1>Lista de Agendamentos</h1>	<div class="uneBotoes">	
+				
+				<a class="botaoLaranja" th:href="@{/paginas/agendamentos/nova}"> Novo agendamento </a>
+				</div>
 				<table>
+					
 							<thead>
 							<tr>
 							<th>Nome do Pet</th>
@@ -52,7 +66,7 @@
 						<td th:text="${agendamento.pet.cliente.nome}">Cliente</td>
 						<td th:text="${agendamento.servico}">Serviço</td>
 					    <td th:text="${agendamento.dataHora}">Data</td>
-						<td th:text="${agendamento.valor}">Valor</td>
+						<td th:text="${'R$ ' + agendamento.valor}">Valor</td>
 						<td th:text="${agendamento.situacao}">Situação</td>
 						<td>
 							<a class="botaoVerde" th:href="@{/paginas/agendamentos/{id}/editar(id=${agendamento.id})}"> Editar </a>

@@ -51,3 +51,9 @@ Visualizar faturamento: /paginas/faturamento
 2. Foram implementadas regras de serviço para agendamentos, limitando a dias da semana conforme enunciado e impedindo cadastraento e dição com horários já cadastrados. 
 
 3. Foi implementado detalhamento de agendamentos relacionados a um unico pet cliclando em seu nome na lista. Também foi implementado o calculo de faturamento mensal.
+
+4. Adição de atributo boolean isAdmin ao usuario;
+Criação de menu no cabecalho;
+Alteração no controller do Faturamento para inserir nova regra de negócio com service do usuario verificando se é admn, usuario comum não acessa faturamento;
+
+

@@ -11,11 +11,23 @@
 			
 			<div id="cabecalho">
 				<img th:src="@{/img/logo.jpg}" alt="logo" class="logoCabecalho" >
+				
+				<nav>
+				       <a class="botaoLaranja" th:href="@{/paginas/pets}">Pets</a>
+				       <a class="botaoVerde" th:href="@{/paginas/clientes}">Clientes</a>
+				       <a class="botaoVerde" th:href="@{/paginas/agendamentos}">Agendamentos</a>
 
-				<h1>Lista de Pets</h1>
+			
+				       <a th:if="${session.usuarioLogado?.isAdmin == true}"
+				         class="botaoVerde" th:href="@{/paginas/faturamento}">Faturamento</a>
+
+				   </nav>
+
+
+			
 					<div class="uneBotoes">
 						<p  th:if="${session.usuarioLogado}">
-							    Usuário: <span th:text="${session.usuarioLogado.nomeUsuario}" style="font-weight: bold" >maria</span>
+							    Olá, <span th:text="${session.usuarioLogado.nomeUsuario}" style="font-weight: bold" >maria</span>!
 						</p>
 						
 						
@@ -26,9 +38,15 @@
 									
 			</div>
 			
-
+		
+			<div class="conteudoPage"><h1>Lista de Pets</h1>
 				
-			<div class="conteudoPage">
+				<div class="uneBotoes">	
+								
+								<a class="botaoLaranja" th:href="@{/paginas/pets/nova}"> Novo pet </a>
+								</div>
+							
+	
 				<table>
 							<thead>
 							<tr>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta charset="UTF-8">
+		 <link rel="stylesheet" th:href="@{/css/estilo.css}">
+		<title>Lista de Cliente</title>
+	</head>
+	
+
+
+	<body class="com-cabecalho">
+	<div id="cabecalho">
+		<img th:src="@{/img/logo.jpg}" alt="logo" class="logoCabecalho" >
+		
+		<nav>
+				       <a class="botaoVerde"th:href="@{/paginas/pets}">Pets</a>
+				       <a class="botaoLaranja" th:href="@{/paginas/clientes}">Clientes</a>
+				       <a class="botaoVerde" th:href="@{/paginas/agendamentos}">Agendamentos</a>
+				
+				
+				       <a th:if="${session.usuarioLogado?.isAdmin == true}"
+				         class="botaoVerde" th:href="@{/paginas/faturamento}">Faturamento</a>
+				
+				    </nav>
+	
+
+			<div class="uneBotoes">
+				<p  th:if="${session.usuarioLogado}">
+					  Olá, <span th:text="${session.usuarioLogado.nomeUsuario}" style="font-weight: bold" >maria</span>!
+				</p>
+				
+				
+				
+				<a th:href="@{/sair}"><div class="buttonSair"> Sair </div></a>
+			
+			</div>
+							
+	</div>
+	
+	<div class="conteudoPage"><h1>Lista de Clientes</h1>
+		<div class="uneBotoes">	
+						
+						<a class="botaoLaranja" th:href="@{/paginas/clientes/nova}"> Novo cliente </a>
+						</div>
+
+		<table>
+		<thead>
+		<tr>
+		<th>Nome</th>
+		<th>Tel</th>
+		<th>Ações</th>
+		
+		</tr>
+		</thead>
+		<tbody>
+	
+
+	
+<tr th:each="cliente : ${clientes}">
+	<td> <a th:href="@{/paginas/clientes/{id}(id=${cliente.id})}"th:text="${cliente.nome}">Nome</a></td>
+	<td th:text="${cliente.tel}">Tel</td>
+	
+	
+	<td>
+		<a th:href="@{/paginas/clientes/{id}/editar(id=${cliente.id})}"><div class="botaoVerde">Editar</div></a>
+		<form th:action="@{/paginas/clientes/{id}/remover(id=${cliente.id})}" method="post">
+			<div class="uneBotoes">
+												<div class="botaoLaranja" onclick="this.closest('form').submit()">
+													Remover cliente
+													</div>
+												</div>
+		</form>
+	</td>
+	
+	
+</tr>
+
+</div>
+</tbody>
+</table>
+
+</body>
+</html>

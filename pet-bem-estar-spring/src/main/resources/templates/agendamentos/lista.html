@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta charset="UTF-8">
+		 <link rel="stylesheet" th:href="@{/css/estilo.css}">
+		<title>Lista de Agendamentos</title>
+	</head>
+	
+
+	
+	
+		<body class="com-cabecalho">
+			
+			<div id="cabecalho">
+				<img th:src="@{/img/logo.jpg}" alt="logo" class="logoCabecalho" >
+
+				<nav>
+						       <a class="botaoVerde"th:href="@{/paginas/pets}">Pets</a>
+						       <a class="botaoVerde" th:href="@{/paginas/clientes}">Clientes</a>
+						       <a class="botaoLaranja" th:href="@{/paginas/agendamentos}">Agendamentos</a>
+						
+						
+						       <a th:if="${session.usuarioLogado?.isAdmin == true}"
+						         class="botaoVerde" th:href="@{/paginas/faturamento}">Faturamento</a>
+						
+						    </nav>
+	
+					<div class="uneBotoes">
+						<p  th:if="${session.usuarioLogado}">
+							Olá, <span th:text="${session.usuarioLogado.nomeUsuario}" style="font-weight: bold" >maria</span>!
+						</p>
+
+						<a th:href="@{/sair}"><div class="buttonSair"> Sair </div></a>
+					
+					</div>
+									
+			</div>
+			
+
+				
+			<div class="conteudoPage">	<h1>Lista de Agendamentos</h1>	<div class="uneBotoes">	
+				
+				<a class="botaoLaranja" th:href="@{/paginas/agendamentos/nova}"> Novo agendamento </a>
+				</div>
+				<table>
+					
+							<thead>
+							<tr>
+							<th>Nome do Pet</th>
+							<th>Cliente</th>
+							<th>Serviço</th>
+							<th>Data</th>
+							<th>Valor</th>
+							<th>Situação</th>
+							</tr>
+							</thead>
+				
+				<tbody>
+					
+					<tr th:each="agendamento : ${agendamentos}">
+					
+						<td>
+						    <a th:href="@{'/paginas/pets/' + ${agendamento.pet.id} + '/agendamentos'}" th:text="${agendamento.pet.nome}">Nome do Pet</a>
+						</td>
+
+						<td th:text="${agendamento.pet.cliente.nome}">Cliente</td>
+						<td th:text="${agendamento.servico}">Serviço</td>
+					    <td th:text="${agendamento.dataHora}">Data</td>
+						<td th:text="${'R$ ' + agendamento.valor}">Valor</td>
+						<td th:text="${agendamento.situacao}">Situação</td>
+						<td>
+							<a class="botaoVerde" th:href="@{/paginas/agendamentos/{id}/editar(id=${agendamento.id})}"> Editar </a>
+							
+						</td>	
+						
+						<td>
+							<form th:action="@{/paginas/agendamentos/{id}/remover(id=${agendamento.id})}" method="post">
+			<div class="uneBotoes">
+												<div class="botaoLaranja" onclick="this.closest('form').submit()">
+													Remover
+													</div>
+												</div>
+												
+												</form> </td>	
+					</tr>
+			
+				<tbody>
+			</table>
+		
+		</div>
+			
+			
+		</body>
+	
+</html>

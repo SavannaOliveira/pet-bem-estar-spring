@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Faturamento Mensal</title>
+       <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body class="com-cabecalho">
+	
+	<div id="cabecalho">
+		<img th:src="@{/img/logo.jpg}" alt="logo" class="logoCabecalho" >
+
+		<nav>
+				       <a class="botaoVerde"th:href="@{/paginas/pets}">Pets</a>
+				       <a class="botaoVerde" th:href="@{/paginas/clientes}">Clientes</a>
+				       <a class="botaoVerde" th:href="@{/paginas/agendamentos}">Agendamentos</a>
+				
+				
+				       <a th:if="${session.usuarioLogado?.isAdmin == true}"
+				         class="botaoLaranja" th:href="@{/paginas/faturamento}">Faturamento</a>
+				
+				    </nav>
+
+			<div class="uneBotoes">
+				<p  th:if="${session.usuarioLogado}">
+					Olá, <span th:text="${session.usuarioLogado.nomeUsuario}" style="font-weight: bold" >maria</span>!
+				</p>
+
+				<a th:href="@{/sair}"><div class="buttonSair"> Sair </div></a>
+			
+			</div>
+							
+	</div>
+	
+
+		
+	<div class="conteudoPage">
+		
+<div >
+    <h1>Faturamento Mensal</h1>
+
+
+    <table >
+        <thead>
+            <tr>
+                <th>Ano</th>
+                <th>Mês</th>
+                <th>Quantidade de Agendamentos</th>
+                <th>Total (R$)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="f : ${faturamento}">
+                <td th:text="${f.ano}"></td>
+                <td th:text="${f.mes}"></td>
+                <td th:text="${f.quantidade}"></td>
+                <td th:text="${'R$ ' + f.total}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p th:if="${#lists.isEmpty(faturamento)}">Nenhum faturamento encontrado.</p>
+</div></div>
+</body>
+</html>

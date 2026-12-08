@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+	<link rel="stylesheet" th:href="@{/css/estilo.css}">
+    <title class="texto">Cadastro de usuário</title>
+ 
+</head>
+<body>
+	
+	<div class="container">
+
+	   
+		
+		<img src="/img/logo.jpg" alt="logo" class="logo">
+	
+	    <form action="/cadastro" method="post" th:object="${usuario}">
+	        <p>
+	            <label for="nomeUsuario">Nome de usuário:</label>
+	            <input type="text" th:field="*{nomeUsuario}">
+	            <span th:errors="*{nomeUsuario}"></span>
+	        </p>
+	        <p>
+	            <label for="senha">Senha:</label>
+	            <input type="password" th:field="*{senha}">
+	            <span th:errors="*{senha}"></span>
+	        </p>
+			<p>
+			    <label for="isAdmin">É administrador?</label>
+			    <select th:field="*{isAdmin}">
+			        <option th:value="false">Não - Cliente normal</option>
+			        <option th:value="true">Sim - Administrador</option>
+			    </select>
+			</p>
+			<button class="buttons2" type="submit">Cadastrar</button>
+
+
+	
+	</div>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Clientes</title>
+     <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body clss="com-cabecalho">
+	
+	<div id="cabecalho">
+			<img th:src="@{/img/logo.jpg}" alt="logo" class="logoCabecalho" >
+
+			<nav>
+					       <a class="botaoVerde"th:href="@{/paginas/pets}">Pets</a>
+					       <a class="botaoLaranja" th:href="@{/paginas/clientes}">Clientes</a>
+					       <a class="botaoVerde" th:href="@{/paginas/agendamentos}">Agendamentos</a>
+					
+					
+					       <a th:if="${session.usuarioLogado?.isAdmin == true}"
+					         class="botaoVerde" th:href="@{/paginas/faturamento}">Faturamento</a>
+					
+					    </nav>
+			
+				<div class="uneBotoes">
+					<p  th:if="${session.usuarioLogado}">
+						Olá, <span th:text="${session.usuarioLogado.nomeUsuario}" style="font-weight: bold" >maria</span>!
+					</p>
+					
+					
+					
+					<a th:href="@{/sair}"><div class="buttonSair"> Sair </div></a>
+				
+				</div>
+				
+				
+				  
+					</div>	
+					
+  <div class="conteudoPage">
+	<h1 th:text="${cliente.nome}"></h1>
+				<h1 th:text="${cliente.tel}"></h1>
+	
+		  <div class="uneBotoes">
+  								
+	<a href="/paginas/clientes"><div class="botaoLaranja"> Voltar </div>	</a>	</div>
+  </form>		
+	
+  <p th:if="${pets.isEmpty()}">Nenhum pet cadastrado</p>
+  
+  <form method="post" 
+  th:action="@{/paginas/clientes/{id}/remover(id=${cliente.id})}">
+  
+
+  
+  <p class="erro" th:if="${erro}" th:text="${erro}"></p>
+  
+  
+  <table th:if="${!pets.isEmpty()}">
+	  <thead>
+		  <tr>
+			  <th>Pet</th>
+			  <th>Tipo</th>
+			  
+		
+		  </tr>
+	  </thead>
+	  
+	  <tbody>
+		  <tr th:each="pet: ${pets}">
+			  <td th:text="${pet.nome}"></td>
+			   <td th:text="${pet.tipoPet}"></td>
+
+		  </tr>
+	  </tbody>
+  </table>
+  </div>
+</body>
+</html>

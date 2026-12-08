@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.stereotype.Repository;
 
 import br.edu.ifrs.petbemestar.dominio.Cliente;
+import br.edu.ifrs.petbemestar.dominio.Usuario;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
@@ -45,5 +46,17 @@ public class ClienteDAOJPA implements ClienteDAO{
 		em.remove(cliente);
 		}
 		}
+	
+    @Override
+    public Cliente buscarPorTelCliente(String tel) {
+        List<Cliente> clientes = em
+            .createQuery("SELECT u FROM Cliente u WHERE u.tel = :tel", Cliente.class)
+            .setParameter("tel", tel)
+            .getResultList();
+        if (clientes.isEmpty()) {
+            return null;
+        }
+        return clientes.get(0);
+    }
 	
 }

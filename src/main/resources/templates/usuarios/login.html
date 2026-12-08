@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body>
+	
+	
+
+
+
+<div class="container"> 
+	
+	<img th:src="@{/img/logo.jpg}" alt="logo" class="logo" >
+	
+	<form th:action="@{/login}" method="post" th:object="${usuario}">
+	    <p>
+	        <label for="nomeUsuario">Nome de usuário: </label>
+	        <input type="text" th:field="*{nomeUsuario}">
+	    </p>
+	    <p>
+	        <label for="senha">Senha: </label>
+	        <input type="password" th:field="*{senha}">
+	    </p>
+		
+											<div class="botaoLaranja" onclick="this.closest('form').submit()">
+												Entrar
+												</div>
+
+												
+												
+										
+	</form>
+	
+	<a class="detalhes" href="/cadastro">Criar um usuário</a>
+	<p class="erro" th:if="${erro}" style="font-style: italic"  th:text="${erro}">Mensagem de erro</p>
+
+
+</div>
+
+
+
+
+</body>
+</html>

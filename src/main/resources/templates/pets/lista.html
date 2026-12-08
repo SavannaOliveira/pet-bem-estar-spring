@@ -2,32 +2,82 @@
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 	<head>
 		<meta charset="UTF-8">
-		<link rel="stylesheet" href="/css/estilo.css">
+		 <link rel="stylesheet" th:href="@{/css/estilo.css}">
 		<title>Lista de Pets</title>
 	</head>
-	<table>
-			<thead>
-			<tr>
-			<th>Nome do Pet</th>
-			<th>Cliente</th>
-			<th>Tipo</th>
-			<th>Tamanho</th>
-			</tr>
-			</thead>
-		<tbody>
-			<tr th:each="pet : ${pets}">
-				<td th:text="${pet.nome}">Nome do Pet</td>
-				<td th:text="${pet.cliente.nome}">Cliente</td>
-				<td th:text="${pet.tipoPet}">Tipo</th>
-			    <td th:text="${pet.tamanho}">Tamanho</th>
-				<td>
-					<a th:href="@{/paginas/pets/{id}/editar(id=${pet.id})}">Editar</a>
-					<form th:action="@{/paginas/pets/{id}/remover(id=${pet.id})}" method="post">
-					<button type="submit">Remover</button>
+		
+	
+		<body class="com-cabecalho">
 			
-				</td>
+			<div id="cabecalho">
+				<img th:src="@{/img/logo.jpg}" alt="logo" class="logoCabecalho" >
+				
+				<nav>
+				       <a class="botaoLaranja" th:href="@{/paginas/pets}">Pets</a>
+				       <a class="botaoVerde" th:href="@{/paginas/clientes}">Clientes</a>
+				       <a class="botaoVerde" th:href="@{/paginas/agendamentos}">Agendamentos</a>
+
 			
-			</tr>
-		</tbody>
-	</table>
+				       <a th:if="${session.usuarioLogado?.isAdmin == true}"
+				         class="botaoVerde" th:href="@{/paginas/faturamento}">Faturamento</a>
+
+				   </nav>
+
+
+			
+					<div class="uneBotoes">
+						<p  th:if="${session.usuarioLogado}">
+							    Olá, <span th:text="${session.usuarioLogado.nomeUsuario}" style="font-weight: bold" >maria</span>!
+						</p>
+						
+						
+						
+						<a th:href="@{/sair}"><div class="buttonSair"> Sair </div></a>
+					
+					</div>
+									
+			</div>
+			
+		
+			<div class="conteudoPage"><h1>Lista de Pets</h1>
+				
+				<div class="uneBotoes">	
+								
+								<a class="botaoLaranja" th:href="@{/paginas/pets/nova}"> Novo pet </a>
+								</div>
+							
+	
+				<table>
+							<thead>
+							<tr>
+							<th>Nome do Pet</th>
+							<th>Cliente</th>
+							<th>Tipo</th>
+							<th>Tamanho</th>
+							</tr>
+							</thead>
+				
+				<tbody>
+					
+					<tr th:each="pet : ${pets}">
+						<td>
+						    <a class="nome-pet" th:href="@{'/paginas/pets/' + ${pet.id} + '/agendamentos'}" th:text="${pet.nome}">Nome do Pet</a>
+						</td>
+						<td th:text="${pet.cliente.nome}">Cliente</td>
+						<td th:text="${pet.tipoPet}">Tipo</th>
+					    <td th:text="${pet.tamanho}">Tamanho</th>
+						<td>
+							<a class="botaoVerde" th:href="@{/paginas/pets/{id}/editar(id=${pet.id})}"> Editar </a>
+							
+						</td>			
+					</tr>
+			
+				<tbody>
+			</table>
+		
+		</div>
+			
+			
+		</body>
+	
 </html>

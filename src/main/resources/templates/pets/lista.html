@@ -5,9 +5,7 @@
 		 <link rel="stylesheet" th:href="@{/css/estilo.css}">
 		<title>Lista de Pets</title>
 	</head>
-	
-
-	
+		
 	
 		<body class="com-cabecalho">
 			
@@ -44,7 +42,9 @@
 				<tbody>
 					
 					<tr th:each="pet : ${pets}">
-						<td th:text="${pet.nome}">Nome do Pet</td>
+						<td>
+						    <a class="nome-pet" th:href="@{'/paginas/pets/' + ${pet.id} + '/agendamentos'}" th:text="${pet.nome}">Nome do Pet</a>
+						</td>
 						<td th:text="${pet.cliente.nome}">Cliente</td>
 						<td th:text="${pet.tipoPet}">Tipo</th>
 					    <td th:text="${pet.tamanho}">Tamanho</th>

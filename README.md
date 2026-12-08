@@ -43,10 +43,11 @@ Listar pets: É redirecionado ao fazer login - /paginas/pets
 Cadastrar pet: /paginas/pets/nova
 Listar agendamentos: /paginas/agendamentos
 Cadastrar agendamento: /paginas/agendamentos/nova
+Visualizar faturamento: /paginas/faturamento
 
 1. Foi implementa a classe de serviço para agendamentos, DAO, DAOJPA, rotas para as páginas via controller e as páginas html de formulário, lista e edição.
 
 
 2. Foram implementadas regras de serviço para agendamentos, limitando a dias da semana conforme enunciado e impedindo cadastraento e dição com horários já cadastrados. 
 
-
+3. Foi implementado detalhamento de agendamentos relacionados a um unico pet cliclando em seu nome na lista. Também foi implementado o calculo de faturamento mensal.

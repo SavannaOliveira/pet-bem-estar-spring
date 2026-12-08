@@ -1,6 +1,7 @@
 package br.edu.ifrs.petbemestar.servico;
 
 import java.time.DayOfWeek;
+
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -68,13 +69,15 @@ public class AgendamentoService{
 		return dao.listarPorCliente(id);
 	}
 	
-	public List<Agendamento> listarPorPet(Long id) {
-		return dao.listarPorPet(id);
+	public List<Agendamento> listarPorPet(Long petId) {
+		return dao.listarPorPet(petId);
 	}
 	
 	public void remover(Long id) {
 		dao.remover(id);
 	}
+
+
 	
 	
 }

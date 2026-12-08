@@ -24,6 +24,8 @@
 			</div>
 
 			<div class="conteudoPage">
+				<div class="uneBotoes">
+						<a href="/paginas/clientes"><div class="botaoLaranja">Voltar</div></a></div>
     <form action="/paginas/clientes/editar" method="post" th:object="${cliente}">
 		
 		<p class="erro" th:if="${erro}" th:text="${erro}"></p>
@@ -45,7 +47,7 @@
         <button class="botaoVerde" type="submit">Salvar</button>
     </form>
 
-    <a class="botaoLaranja" href="/paginas/clientes">Voltar </a>
+
 	
 	</div>
 	</div>

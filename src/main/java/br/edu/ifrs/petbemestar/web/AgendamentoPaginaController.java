@@ -1,6 +1,7 @@
 package br.edu.ifrs.petbemestar.web;
 
 import org.springframework.stereotype.Controller;
+
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -99,6 +100,16 @@ public class AgendamentoPaginaController {
 	        return "agendamentos/editar"; 
 	    }
 	}
+
+	@GetMapping("/paginas/pets/{id}/agendamentos")
+	public String agendamentosDoPet(@PathVariable Long id, Model model) {
+	    Pet pet = petDAO.buscarPorId(id);
+	    model.addAttribute("pet", pet);
+	    model.addAttribute("agendamentos", service.listarPorPet(id));
+	    return "agendamentos/lista";
+	}
+
+
 
     
     

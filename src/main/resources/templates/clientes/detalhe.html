@@ -23,14 +23,23 @@
 				
 				</div>
 				
+				
+				  
+					</div>	
+					
   <div class="conteudoPage">
-  
+	
+		  <div class="uneBotoes">
+  								
+	<a href="/paginas/clientes"><div class="botaoLaranja"> Voltar </div>	</a>	</div>
+  </form>		
+	
   <p th:if="${pets.isEmpty()}">Nenhum pet cadastrado</p>
   
   <form method="post" 
   th:action="@{/paginas/clientes/{id}/remover(id=${cliente.id})}">
-	  <button class="botaoLaranja" type="submit">Remover cliente</button>
-  </form>
+  
+
   
   <p class="erro" th:if="${erro}" th:text="${erro}"></p>
   

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Agendamentos</title>
+     <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body clss="com-cabecalho">
+	
+	<div id="cabecalho">
+			<img th:src="@{/img/logo.jpg}" alt="logo" class="logoCabecalho" >
+
+			<h1>Agendamentos de <span th:text="${pet.nome}"></span></h1>
+				<div class="uneBotoes">
+					<p  th:if="${session.usuarioLogado}">
+						    Usuário: <span th:text="${session.usuarioLogado.nomeUsuario}" style="font-weight: bold" >maria</span>
+					</p>
+					
+					
+					
+					<a th:href="@{/sair}"><div class="buttonSair"> Sair </div></a>
+				
+				</div>
+				
+  <div class="conteudoPage">
+	
+
+
+	<table>
+	    <thead>
+	        <tr><th>Data</th><th>Serviço</th><th>Valor</th><th>Situação</th><th></th></tr>
+	    </thead>
+	    <tbody>
+	        <tr th:each="agendamento : ${agendamentos}">
+	            <td th:text="${agendamento.dataHora}"></td>
+	            <td th:text="${agendamento.servico}"></td>
+	            <td th:text="${agendamento.valor}"></td>
+	            <td th:text="${agendamento.situacao}"></td>
+	            <td><a th:href="@{/paginas/agendamentos/{id}/editar(id=${agendamento.id})}"><div class="botaoVerde">Editar</div></a></td>
+	        </tr>
+	    </tbody>
+	</table>
+
+    <div class="uneBotoes">
+	<div class="botaoLaranja">
+	<a href="/paginas/agendamentos">Voltar</a>
+    </div>
+  </div>
+	
+  </div>
+</body>
+</html>

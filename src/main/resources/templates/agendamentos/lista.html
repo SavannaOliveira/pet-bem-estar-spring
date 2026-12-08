@@ -44,7 +44,11 @@
 				<tbody>
 					
 					<tr th:each="agendamento : ${agendamentos}">
-						<td th:text="${agendamento.pet.nome}">Nome do Pet</td>
+					
+						<td>
+						    <a th:href="@{'/paginas/pets/' + ${agendamento.pet.id} + '/agendamentos'}" th:text="${agendamento.pet.nome}">Nome do Pet</a>
+						</td>
+
 						<td th:text="${agendamento.pet.cliente.nome}">Cliente</td>
 						<td th:text="${agendamento.servico}">Serviço</td>
 					    <td th:text="${agendamento.dataHora}">Data</td>

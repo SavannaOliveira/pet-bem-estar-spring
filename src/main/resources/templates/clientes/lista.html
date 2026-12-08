@@ -50,7 +50,11 @@
 	<td>
 		<a th:href="@{/paginas/clientes/{id}/editar(id=${cliente.id})}"><div class="botaoVerde">Editar</div></a>
 		<form th:action="@{/paginas/clientes/{id}/remover(id=${cliente.id})}" method="post">
-		<button class="botaoLaranja" type="submit">Remover</button>
+			<div class="uneBotoes">
+												<div class="botaoLaranja" onclick="this.closest('form').submit()">
+													Remover cliente
+													</div>
+												</div>
 		</form>
 	</td>
 	

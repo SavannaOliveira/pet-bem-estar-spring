@@ -23,7 +23,14 @@
 	        <label for="senha">Senha: </label>
 	        <input type="password" th:field="*{senha}">
 	    </p>
-	    <button class="buttons2" type="submit">Entrar</button>
+		
+											<div class="botaoLaranja" onclick="this.closest('form').submit()">
+												Entrar
+												</div>
+
+												
+												
+										
 	</form>
 	
 	<a class="detalhes" href="/cadastro">Criar um usuário</a>

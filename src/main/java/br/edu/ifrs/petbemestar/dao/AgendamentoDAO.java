@@ -1,6 +1,7 @@
 package br.edu.ifrs.petbemestar.dao;
 
 import java.time.LocalDateTime;
+
 import java.util.List;
 
 
@@ -17,4 +18,5 @@ public interface AgendamentoDAO{
 	void atualizar(Agendamento agendamento);
 	void remover(Long id);
 	
+
 }

@@ -25,6 +25,9 @@
 					</div>
 					
 			<div class="conteudoPage">
+				
+				<div class="uneBotoes">
+						<a href="/paginas/pets"><div class="botaoLaranja">Voltar</div></a></div>
 			
 			<form action="/paginas/agendamentos/editar" method="post" th:object="${agendamento}">
 				<input type="hidden" th:field="*{id}" />
@@ -86,8 +89,10 @@
 					
 					
 					
-			
-			<button class="botaoVerde" type="submit">Cadastrar</button>
+			               <div class="uneBotoes">
+							<div class="botaoVerde" onclick="this.closest('form').submit()">
+																Atualizar
+																</div></div>
 			</form>
 			
 			</div>

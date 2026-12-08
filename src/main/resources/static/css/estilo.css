@@ -78,6 +78,7 @@ th, td{
 }
 
 a{
+	color: inherit;
 	text-decoration:none;
 }
 
@@ -105,6 +106,7 @@ a{
 	margin-bottom: 5px;
 	padding: 5px;
 	border-radius: 5px;
+	cursor: pointer;
 }
 .botaoLaranja{
 	background-color: #F28C45;
@@ -112,7 +114,14 @@ a{
 		margin-bottom: 5px;
 		padding: 5px;
 		border-radius: 5px;
+		cursor: pointer;
+		
 }
+
+.limitaBotoes{
+	max-width:60px;
+}
+
 
 .buttons2{
 	background-color: #F28C45;

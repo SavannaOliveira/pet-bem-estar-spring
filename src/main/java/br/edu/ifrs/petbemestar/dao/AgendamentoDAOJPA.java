@@ -1,12 +1,13 @@
 package br.edu.ifrs.petbemestar.dao;
 
 import java.time.LocalDateTime;
+
+
 import java.util.List;
 
 import org.springframework.stereotype.Repository;
 
 import br.edu.ifrs.petbemestar.dominio.Agendamento;
-
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
@@ -15,6 +16,7 @@ import jakarta.transaction.Transactional;
 @Repository
 @Transactional
 public class AgendamentoDAOJPA implements AgendamentoDAO{
+	
 	
 	
 	@PersistenceContext
@@ -73,16 +75,13 @@ public class AgendamentoDAOJPA implements AgendamentoDAO{
     }
     
     @Override
-    public List<Agendamento> listarPorPet(Long petId) { 
-    	return em.createQuery("SELECT s from Agendamento s "
-    			+ "where s.pet.id = :petId order by s.nome",
-    			Agendamento.class)
-    			.setParameter("petId", petId)
-    			.getResultList();
+    public List<Agendamento> listarPorPet(Long petId) {
+        return em.createQuery("SELECT a FROM Agendamento a WHERE a.pet.id = :petId ORDER BY a.dataHora", Agendamento.class)
+                 .setParameter("petId", petId)
+                 .getResultList();
     }
-	
-	
-	
+
+    	
 	
 	
 	
